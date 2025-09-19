@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Text Extraction Result</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 25px 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #222;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #444;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 8px;
+    }
+    .text-output, .analysis-output {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      height: 300px;
+      overflow-y: auto;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 15px;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
+    }
+    .document-type, .missing-fields {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    .missing-fields {
+      color: #d9534f; /* Red to highlight missing fields */
+    }
+    .back-btn {
+      display: block;
+      width: 180px;
+      margin: 0 auto;
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .back-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Document Analysis Result</h1>
+    
+    <div class="document-type">
+      Document Type: {{ document_type }}
+    </div>
+    
+    <div class="missing-fields">
+      {{ missing_fields }}
+    </div>
+    
+    <h2>Extracted Text from PDF</h2>
+    <div class="text-output">
+      {{ text }}
+    </div>
+    
+    <h2>LLM Analysis</h2>
+    <div class="analysis-output">
+      {{ analysis }}
+    </div>
+    
+    <a href="/" class="back-btn">Upload Another PDF</a>
+  </div>
+</body>
+</html>
